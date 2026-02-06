@@ -1,0 +1,276 @@
+body {
+	margin: 0;
+	padding: 0;
+	min-height: 100vh;
+	background:
+		radial-gradient(
+			circle at 65% 45%,
+			rgba(120, 180, 210, 0.18),
+			rgba(15, 30, 45, 0.9) 60%
+		),
+		linear-gradient(
+			180deg,
+			#0B1C2D,
+			#040B14
+		);
+	font-family: "Lucida Console", monospace;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+}
+
+main {
+	width: 100%;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	padding: 40px 0;
+}
+
+.poem-card {
+	max-width: 700px;
+	padding: 56px 68px;
+
+	background: rgba(130, 140, 120, 0.24);
+	border: 1px solid rgba(180, 205, 200, 0.35);
+	border-radius: 20px;
+
+	box-shadow:
+		0 30px 50px rgba(0, 0, 0, 0.45),
+		0 0 30px rgba(140, 160, 145, 0.35);
+
+	backdrop-filter: blur(7px);
+	animation: rise 1.4s ease;
+}
+
+.poem-card h1 {
+	margin-top: 0;
+	margin-bottom: 36px;
+	color: #EAF6FF;
+	font-size: 22px;
+	letter-spacing: 4px;
+	text-align: center;
+	font-weight: normal;
+}
+
+.poem-card p {
+	color: #DCEEFF;
+	font-size: 15.5px;
+	line-height: 1.9;
+	text-align: center;
+	white-space: pre-line;
+}
+
+@keyframes rise {
+	from {
+		opacity: 0;
+		transform: translateY(24px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+
+.scroll-space {
+	height: 55vh;
+}
+
+.divider {
+	width: 65%;
+	border: none;
+	height: 1px;
+	margin: 0 auto 40px auto;
+	background: rgba(180, 220, 255, 0.25);
+}
+
+.bottom-links {
+	list-style: none;
+	padding: 0;
+	margin-bottom: 60px;
+
+	display: flex;
+	justify-content: center;
+	gap: 26px;
+}
+
+.bottom-links a {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+
+	width: 42px;
+	height: 42px;
+	border-radius: 50%;
+
+	color: #F1F3E8;
+	font-size: 18px;
+	text-decoration: none;
+
+	background: rgba(180, 185, 150, 0.18); /* slightly lichen-tinted glass */
+	border: 1px solid rgba(210, 220, 190, 0.25); /* subtle border */
+	backdrop-filter: blur(4px);
+
+	transition: 0.3s ease;
+}
+
+.bottom-links a:hover {
+	background: rgba(180, 185, 150, 0.30); /* subtle hover highlight */
+	box-shadow: 0 0 14px rgba(180, 200, 160, 0.4); /* soft glow on hover */
+	transform: scale(1.08);
+}
+
+.bottom-links .return {
+	width: auto;
+	padding: 0 18px;
+	border-radius: 20px;
+	font-size: 14px;
+	letter-spacing: 1px;
+}
+
+
+
+
+
+
+
+
+.audio-player {
+	position: fixed;
+	bottom: 24px;
+	right: 24px;
+	z-index: 999;
+}
+
+
+	function setSong(src) {
+		const audio = document.getElementById("radio");
+		audio.src = src;
+		audio.play();
+	}
+
+
+
+
+.radio-wrapper {
+	position: fixed;
+	bottom: 24px;
+	right: 24px;
+	z-index: 20;
+}
+
+.audio-player {
+	position: relative;
+	padding: 14px;
+	border-radius: 18px;
+	background: rgba(20, 35, 55, 0.55);
+	border: 1px solid rgba(140, 180, 220, 0.25);
+	backdrop-filter: blur(6px);
+	box-shadow: 0 0 24px rgba(80, 140, 200, 0.25);
+}
+
+audio {
+	width: 220px;
+	filter: hue-rotate(180deg) brightness(1.1);
+}
+
+.radio-buttons {
+	display: flex;
+	justify-content: center;
+	gap: 10px;
+	margin-top: 10px;
+}
+
+.radio-buttons button {
+	width: 34px;
+	height: 34px;
+	border-radius: 50%;
+	border: 1px solid rgba(180, 220, 255, 0.35);
+	background: rgba(60, 110, 160, 0.25);
+	color: #EAF4FF;
+	font-family: "Lucida Console", monospace;
+	cursor: pointer;
+	transition: 0.3s ease;
+}
+
+.radio-buttons button:hover {
+	background: rgba(90, 150, 210, 0.45);
+	box-shadow: 0 0 10px rgba(140, 200, 255, 0.6);
+	transform: scale(1.1);
+}
+
+/* Hover text overlay */
+.hover-text {
+	position: absolute;
+	bottom: 160%;
+	left: 50%;
+	transform: translateX(-50%);
+	width: 260px;
+
+	display: flex;
+	justify-content: center;
+	text-align: center;
+
+	pointer-events: none;
+	opacity: 1;
+	transition: opacity 0.4s ease;
+}
+
+.radio-wrapper:hover .hover-text span {
+	animation-play-state: running;
+}
+
+.hover-text span {
+	position: absolute;
+	color: #E6F2FF;
+	font-size: 13px;
+	letter-spacing: 1px;
+	opacity: 0;
+
+	animation: textCycle 5s linear forwards;
+	animation-play-state: paused;
+}
+
+.hover-text span:nth-child(1) { animation-delay: 0s; }
+.hover-text span:nth-child(2) { animation-delay: 5s; }
+.hover-text span:nth-child(3) { animation-delay: 10s; }
+.hover-text span:nth-child(4) { animation-delay: 15s; }
+
+@keyframes textCycle {
+	0%   { opacity: 0; }
+	10%  { opacity: 1; }
+	60%  { opacity: 1; }
+	80%  { opacity: 0; }
+	100% { opacity: 0; }
+}
+
+
+.special-btn {
+	position: relative;
+}
+
+.btn-hover-text {
+	position: absolute;
+	bottom: 140%;
+	left: 50%;
+	transform: translateX(-50%);
+
+	color: #E6F2FF;
+	font-size: 12px;
+	letter-spacing: 1px;
+	white-space: nowrap;
+
+	opacity: 0;
+	pointer-events: none;
+
+	transition: opacity 0.4s ease, transform 0.4s ease;
+	transform: translateX(-50%) translateY(6px);
+}
+
+.special-btn:hover .btn-hover-text {
+	opacity: 1;
+	transform: translateX(-50%) translateY(0);
+}
+
+

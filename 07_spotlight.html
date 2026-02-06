@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<title> my only spotlight </title>
+	<link rel="stylesheet" href="07_spotlight.css">
+</head>
+
+<body>
+
+
+	<main>
+		<div class="poem-card">
+			<h1>My Only Spotlight</h1>
+
+			<p>
+My mind is unclear,
+scattered in hopeless pieces.
+Emotions I hold so dear
+fogging up my heart with weakness.
+
+But a light shines through:
+showing me some sweetness,
+some sweetness in my heart...
+Only you can hold my secrets.
+
+Your quiet mind and your effortless advice
+It feels like I've been searching for you all my life
+You're all I need, my only spotlight
+My sun is dark, your moon is bright.
+
+It's twisted, we love yet seem like rivals
+Others can call us toxic, but you're my daily vital
+Do you think our love could ever spiral?
+Oh, my darling, how you are the one I disciple
+
+			</p>
+		</div>
+
+		<div class="scroll-space"></div>
+
+	<hr class="divider">
+
+<ul class="bottom-links">
+
+	<li><a href="02_as%20you%20are.html">✦</a></li>
+	<li><a href="03_to%20you.html">◎</a></li>
+	<li><a href="04_perfect%20to%20me.html">◇</a></li>
+	<li><a href="05_imperfect.html">✧</a></li>
+	<li><a href="06_my%20love.html">⬡</a></li>
+	<li><a href="01_entropy.html" class="return">Return</a></li>
+</ul>
+
+
+
+
+
+
+	</main>
+
+
+
+
+<div class="radio-wrapper">
+	<div class="hover-text">
+		<span>You wanna hear the songs we used to listen to a year ago?</span>
+		<span>I still remember some</span>
+		<span>and i added some.</span>
+		<span>love you :D</span>
+	</div>
+
+	<div class="audio-player">
+		<audio controls id="radio">
+			<source src="015_thoseeyes.mp3" type="audio/mpeg">
+		</audio>
+	</div>
+
+
+	<div class="radio-buttons">
+<button onclick="playSong(0)">I</button>
+<button onclick="playSong(1)">L</button>
+<button onclick="playSong(2)">◇</button>
+<button onclick="playSong(3)">V</button>
+<button onclick="playSong(4)">E</button>
+<button onclick="playSong(5)">Y</button>
+
+		<div class="special-btn">
+		<button onclick="setSong('015_cold.mp3')">♡</button>
+		<div class="btn-hover-text">heheh</div>
+		</div>
+
+<button onclick="playSong(7)">U</button>
+	</div>
+</div>
+
+
+<script>
+	function setSong(file) {
+		const player = document.getElementById("radio");
+		player.src = file;
+		player.play();
+	}
+</script>
+
+
+<script>
+	const songs = [
+		"015_thoseeyes.mp3",
+		"015_sailorsong.mp3",
+		"015_carsoutside.mp3",
+		"015_sweaterweather.mp3",
+		"015_nightslikethis.mp3",
+		"015_riptide.mp3",
+		"015_cold.mp3",
+		"015_mineallmine.mp3"
+	];
+
+	let currentIndex = 0;
+	const player = document.getElementById("radio");
+
+	function playSong(index) {
+		currentIndex = index;
+		player.src = songs[currentIndex];
+		player.play();
+	}
+
+	player.addEventListener("ended", () => {
+		if (currentIndex < songs.length - 1) {
+			currentIndex++;
+			player.src = songs[currentIndex];
+			player.play();
+		}
+	});
+
+</script>
+</script>
+
+</body>
+</html>
+
+
+
+
